@@ -1,15 +1,17 @@
-name: Build .skill on release
+name: Release
 
+# Push a tag like v1.0.0 and this builds ai-wrapped.skill and publishes the GitHub release
+# with the skill and the demo files attached.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  package:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,11 +20,31 @@ jobs:
           mkdir -p dist
           cd skills
           zip -r ../dist/ai-wrapped.skill ai-wrapped -x '*/__pycache__/*'
-      - name: Attach to the release
-        if: github.event_name == 'release'
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/ai-wrapped.skill --clobber
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG#v}"
+          cat > notes.md <<NOTES
+          ## Claude Wrapped ${VERSION}
+
+          Your year with Claude, Spotify-Wrapped style: animated stories page, original tech house soundtrack, share card and a vertical video.
+
+          ### Install
+          - **Claude Code**: \`claude plugin marketplace add aam9063/claude-wrapped\`, then \`claude plugin install ai-wrapped@codewithalbert\`
+          - **Claude (web, desktop, mobile)**: download **ai-wrapped.skill** below and upload it as a skill
+
+          ### Files
+          - **ai-wrapped.skill**: the skill
+          - **claude-wrapped-demo.mp4**: 1080x1920 demo video with music (made-up data)
+          - **claude-wrapped-demo.html**: the demo stories page; open it and tap to start (sound starts on the first tap)
+
+          Then just ask Claude: "Make my Claude Wrapped".
+          NOTES
+          gh release create "$TAG" --title "Claude Wrapped ${VERSION}" --notes-file notes.md --latest \
+            dist/ai-wrapped.skill docs/demo/claude-wrapped-demo.mp4 docs/demo/claude-wrapped-demo.html
       - uses: actions/upload-artifact@v4
         with:
           name: ai-wrapped.skill

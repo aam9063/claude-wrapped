@@ -4,7 +4,7 @@
 
 ![Claude Wrapped preview](docs/preview.jpg)
 
-> Demo with made-up data. Watch the video in the [latest release](https://github.com/aam9063/claude-wrapped/releases/latest).
+> Demo with made-up data. Watch the [demo video](docs/demo/claude-wrapped-demo.mp4) (with sound) or open the [demo page](docs/demo/claude-wrapped-demo.html) locally.
 
 ## What you get
 

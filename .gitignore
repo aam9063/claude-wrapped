@@ -8,3 +8,7 @@ wrapped.json
 claude-wrapped-*.html
 claude-wrapped-*.mp4
 *-workspace/
+
+# demo files shipped with the repo
+!docs/demo/
+!docs/demo/*
