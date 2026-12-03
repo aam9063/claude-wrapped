@@ -1,0 +1,11 @@
+{
+  "name": "ai-wrapped",
+  "displayName": "Claude Wrapped",
+  "version": "1.0.0",
+  "description": "A Spotify-Wrapped-style recap of your year with Claude and Claude Code: animated stories page with music, shareable card and a vertical video.",
+  "author": { "name": "Albert Alarcón", "url": "https://github.com/aam9063" },
+  "homepage": "https://github.com/aam9063/claude-wrapped",
+  "repository": "https://github.com/aam9063/claude-wrapped",
+  "license": "MIT",
+  "keywords": ["wrapped", "year-in-review", "stats", "claude-code", "skill"]
+}

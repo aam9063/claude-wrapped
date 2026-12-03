@@ -1,0 +1,15 @@
+{
+  "name": "codewithalbert",
+  "description": "Plugins by Albert Alarcón (codewithalbert). Claude Wrapped: your year with Claude, Spotify-Wrapped style.",
+  "owner": {
+    "name": "Albert Alarcón",
+    "url": "https://github.com/aam9063"
+  },
+  "plugins": [
+    {
+      "name": "ai-wrapped",
+      "source": "./",
+      "description": "Your Claude Wrapped: a Spotify-Wrapped-style recap of your year with Claude and Claude Code."
+    }
+  ]
+}

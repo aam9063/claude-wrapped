@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+# your personal outputs
+stats.json
+wrapped.json
+claude-wrapped-*.html
+claude-wrapped-*.mp4
+*-workspace/

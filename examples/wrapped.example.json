@@ -1,0 +1,274 @@
+{
+ "year": 2026,
+ "lang": "es",
+ "name": "Albert",
+ "palette": "holo",
+ "slides": [
+  {
+   "kind": "intro",
+   "title": "Claude Wrapped *2026*",
+   "subtitle": "Tu año programando con Claude Code"
+  },
+  {
+   "kind": "statement",
+   "text": "*1.106 prompts* te hicieron compañía este año",
+   "caption": "Pero un proyecto destacó sobre todos. Empieza la cuenta atrás."
+  },
+  {
+   "kind": "list",
+   "title": "Tus proyectos top",
+   "items": [
+    {
+     "label": "letra-grande",
+     "sub": "398 prompts · 55 sesiones"
+    },
+    {
+     "label": "training-track",
+     "sub": "263 prompts · 36 sesiones"
+    },
+    {
+     "label": "cycloai",
+     "sub": "229 prompts · 34 sesiones"
+    },
+    {
+     "label": "arcelor-portal",
+     "sub": "216 prompts · 35 sesiones"
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "label": "Sesiones",
+   "value": 160,
+   "caption": "en 4 proyectos y *125 días*"
+  },
+  {
+   "kind": "stat",
+   "label": "Tokens movidos",
+   "value": "148.7M",
+   "caption": "*4.3M* escritos por Claude"
+  },
+  {
+   "kind": "bars",
+   "title": "Las herramientas favoritas de Claude",
+   "items": [
+    {
+     "label": "Bash",
+     "value": 369
+    },
+    {
+     "label": "supabase · execute_sql",
+     "value": 368
+    },
+    {
+     "label": "Grep",
+     "value": 358
+    },
+    {
+     "label": "Glob",
+     "value": 339
+    },
+    {
+     "label": "Task",
+     "value": 338
+    },
+    {
+     "label": "Write",
+     "value": 338
+    }
+   ]
+  },
+  {
+   "kind": "mosaic",
+   "title": "De todo lo que escribiste, una palabra destacó",
+   "items": [
+    "crea",
+    "migración",
+    "athletes",
+    "arregla",
+    "test",
+    "componente",
+    "entrenamiento",
+    "angular",
+    "signal",
+    "updating",
+    "añade",
+    "endpoint",
+    "sesiones",
+    "supabase",
+    "sube"
+   ],
+   "highlight": 0,
+   "caption": "La escribiste 204 veces"
+  },
+  {
+   "kind": "list",
+   "title": "Lo que más editaste",
+   "items": [
+    {
+     "label": ".cs",
+     "sub": "124 ediciones"
+    },
+    {
+     "label": ".md",
+     "sub": "119 ediciones"
+    },
+    {
+     "label": ".ts",
+     "sub": "114 ediciones"
+    },
+    {
+     "label": ".html",
+     "sub": "111 ediciones"
+    },
+    {
+     "label": ".scss",
+     "sub": "103 ediciones"
+    }
+   ]
+  },
+  {
+   "kind": "months",
+   "title": "Tu año, mes a mes",
+   "items": [
+    {
+     "label": "Ene",
+     "value": 147
+    },
+    {
+     "label": "Feb",
+     "value": 58
+    },
+    {
+     "label": "Mar",
+     "value": 150
+    },
+    {
+     "label": "Abr",
+     "value": 103
+    },
+    {
+     "label": "May",
+     "value": 136
+    },
+    {
+     "label": "Jun",
+     "value": 91
+    },
+    {
+     "label": "Jul",
+     "value": 119
+    },
+    {
+     "label": "Ago",
+     "value": 43
+    },
+    {
+     "label": "Sep",
+     "value": 93
+    },
+    {
+     "label": "Oct",
+     "value": 83
+    },
+    {
+     "label": "Nov",
+     "value": 83
+    },
+    {
+     "label": "Dic",
+     "value": 0
+    }
+   ],
+   "caption": "*Mar* fue tu mes más intenso"
+  },
+  {
+   "kind": "hours",
+   "title": "Cuándo programas",
+   "values": [
+    139,
+    112,
+    68,
+    68,
+    2,
+    0,
+    0,
+    0,
+    0,
+    33,
+    88,
+    57,
+    92,
+    6,
+    0,
+    0,
+    68,
+    159,
+    10,
+    0,
+    86,
+    65,
+    5,
+    48
+   ],
+   "caption": "Hora punta: *17:00*"
+  },
+  {
+   "kind": "stat",
+   "label": "Racha más larga",
+   "value": 8,
+   "caption": "días seguidos con Claude"
+  },
+  {
+   "kind": "stat",
+   "label": "Sesión más larga",
+   "value": "1.4h",
+   "caption": "arcelor-portal · 2026-01-03"
+  },
+  {
+   "kind": "archetype",
+   "title": "Tu arquetipo",
+   "name": "El Turno de Noche",
+   "emoji": "🦉",
+   "description": "El *35%* de tus prompts llegaron después de medianoche. Mientras el resto dormía, tú y Claude cerrabais tickets."
+  },
+  {
+   "kind": "summary",
+   "title": "Claude Wrapped 2026",
+   "emoji": "🦉",
+   "cover_label": "El Turno de Noche",
+   "columns": [
+    {
+     "title": "Top proyectos",
+     "items": [
+      "letra-grande",
+      "training-track",
+      "cycloai",
+      "arcelor-portal"
+     ]
+    },
+    {
+     "title": "Top herramientas",
+     "items": [
+      "Bash",
+      "supabase · execute_sql",
+      "Grep",
+      "Glob",
+      "Task"
+     ]
+    }
+   ],
+   "stats": [
+    {
+     "label": "Prompts",
+     "value": 1106
+    },
+    {
+     "label": "Tokens",
+     "value": "148.7M"
+    }
+   ],
+   "footer": "Claude Wrapped 2026"
+  }
+ ]
+}
