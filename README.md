@@ -81,7 +81,7 @@ Everything runs locally and the scripts make no network calls. The page is meant
 
 ## Credits
 
-Made by [Albert Alarcón](https://github.com/aam9063) (@sincalasyaloloco). Inspired by Spotify Wrapped; not affiliated with Spotify or Anthropic. Type: [Inter](https://rsms.me/inter/) by Rasmus Andersson (SIL OFL 1.1). Code: MIT.
+Made by [Albert Alarcón](https://github.com/aam9063) . Inspired by Spotify Wrapped; not affiliated with Spotify or Anthropic. Type: [Inter](https://rsms.me/inter/) by Rasmus Andersson (SIL OFL 1.1). Code: MIT.
 
 ---
 
