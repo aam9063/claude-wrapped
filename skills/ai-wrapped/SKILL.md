@@ -25,21 +25,31 @@ Below, `SKILL_DIR` means the folder this SKILL.md lives in.
 
 ## Step 1: pick the data source
 
-Decide which mode you are in, without making the user think about it:
+Go with the best source you can reach and build the Wrapped. Do not stop to ask the user to choose: an
+approximate Wrapped now, with one line offering a more precise one, beats a list of options.
 
-| Situation | Mode |
-|---|---|
-| You have a shell and `~/.claude/projects` (or `$CLAUDE_CONFIG_DIR/projects`) exists | **A. Claude Code logs** |
-| The user attached or points to a data export (`.zip` / `conversations.json`) | **B. Export** |
-| You are in claude.ai with past-chat tools (`recent_chats`, `conversation_search`) and no export | **C. Chat history** |
+1. **Export (Mode B)**: the user attached or points to a data export (`.zip` / `conversations.json`).
+   Complete and exact, always the first choice when it exists.
+2. **Claude Code logs (Mode A)**: only when the logs are really the user's history. Run the stats script
+   and look at the totals. **If it finds fewer than ~5 sessions or ~3 active days, the logs are not the
+   user's year**: you are almost certainly in a fresh cloud or sandbox environment (the Claude app, a
+   web session, CI) whose `~/.claude/projects` holds little more than the current session. Discard them
+   and move on; never build a Wrapped from them. If the user's own computer is connected (tools such as
+   `device_bash` on a remote-devices bridge), run the script there instead: pipe it in with
+   `python3 - --year ... < script` style stdin, without writing files into their folders.
+3. **Chat history (Mode C)**: past-chat tools are available (named like `recent_chats` and
+   `conversation_search`, possibly with a prefix such as `mcp__claude_ai__`; search your tools for them if
+   they are deferred). Approximate but real. This is the normal path in the Claude app.
+4. Nothing usable: only then ask, in two short lines, for the export (Settings > Privacy > Export data)
+   or to run it from Claude Code on their own computer.
 
-If several apply, prefer A for "my Claude Code wrapped", B over C whenever an export exists (it is complete
-and exact), and mention once that a data export (Settings > Privacy > Export data) gives a more precise
-Wrapped if you had to fall back to C.
+After Mode C, offer the export once at the end ("for exact numbers, send me your data export"), not before.
+If the user said "Claude Code wrapped" and only chat history is reachable, say so in one line and offer
+the chat Wrapped or running it from their computer.
 
 Year: use the year the user names; otherwise the current year. If it is early January, ask whether they mean
-the year that just ended. Timezone: pass `--tz` with the user's IANA zone when you know it, so "peak hour"
-is in their local time.
+the year that just ended. Timezone: use the user's time zone from your context (the environment usually
+states it) and pass it as `--tz`; ask only if you truly have no idea, and never block on it.
 
 ## Step 2: get the numbers
 
@@ -57,7 +67,7 @@ Use `--lang` for the user's language (the draft supports `en` and `es`; for othe
 translate every string yourself). If the script reports 0 prompts, check the year and the log folder
 (`--root`) before going further; an empty Wrapped is worse than asking.
 
-**Mode C (chat history, no code needed):** you are estimating, so be honest about it.
+**Mode C (chat history, no code needed):** you are estimating, so be honest about it (say "at least").
 1. Call `recent_chats` once per month of the year with `after`/`before` set to that month's bounds and
    `n=20` (12 calls). A month that returns 20 means "20+", so treat counts as lower bounds and say "at least".
 2. From titles and snippets, cluster the year into 4 to 6 themes (e.g. "Angular debugging", "training plans").

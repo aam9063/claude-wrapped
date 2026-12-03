@@ -444,6 +444,11 @@ def main():
           f"{st['totals']['prompts']} prompts in {a.year} → {a.out}")
     if st["totals"]["prompts"] == 0:
         print(f"Warning: no prompts found for {a.year}. Check --year or --root.", file=sys.stderr)
+    elif st["totals"]["sessions"] < 5 or st["totals"]["active_days"] < 3:
+        print("THIN_LOGS: only {} sessions over {} days. These logs are probably a fresh cloud/sandbox "
+              "environment, not the user's year. Do not build a Wrapped from them; use chat history or a "
+              "data export instead (see SKILL.md, Step 1).".format(st["totals"]["sessions"], st["totals"]["active_days"]),
+              file=sys.stderr)
     if a.draft_slides:
         with open(a.draft_slides, "w", encoding="utf-8") as f:
             json.dump(draft_slides(st, a.lang), f, ensure_ascii=False, indent=2)
