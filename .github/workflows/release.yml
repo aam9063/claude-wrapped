@@ -1,11 +1,19 @@
 name: Release
 
-# Push a tag like v1.0.0 and this builds ai-wrapped.skill and publishes the GitHub release
-# with the skill and the demo files attached.
+# Three ways to publish (all build ai-wrapped.skill and attach it with the demo files):
+#  - Actions tab > Release > Run workflow (creates the tag from main; version defaults to plugin.json)
+#  - push a tag like v1.0.0
+#  - publish a release in the GitHub UI (assets are added to it)
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 1.0.0 (empty = version in .claude-plugin/plugin.json)"
+        required: false
   push:
     tags: ["v*"]
-  workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -13,22 +21,33 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Work out the tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then TAG="${{ github.event.release.tag_name }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then TAG="${GITHUB_REF_NAME}"
+          else
+            V="${{ github.event.inputs.version }}"
+            [ -z "$V" ] && V=$(jq -r .version .claude-plugin/plugin.json)
+            TAG="v${V#v}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
       - name: Zip the skill folder as ai-wrapped.skill
         run: |
           mkdir -p dist
-          cd skills
-          zip -r ../dist/ai-wrapped.skill ai-wrapped -x '*/__pycache__/*'
-      - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
+          cd skills && zip -r ../dist/ai-wrapped.skill ai-wrapped -x '*/__pycache__/*'
+
+      - name: Write release notes
         run: |
-          VERSION="${TAG#v}"
           cat > notes.md <<NOTES
-          ## Claude Wrapped ${VERSION}
+          ## Claude Wrapped ${{ steps.tag.outputs.version }}
 
           Your year with Claude, Spotify-Wrapped style: animated stories page, original tech house soundtrack, share card and a vertical video.
 
@@ -43,8 +62,18 @@ jobs:
 
           Then just ask Claude: "Make my Claude Wrapped".
           NOTES
-          gh release create "$TAG" --title "Claude Wrapped ${VERSION}" --notes-file notes.md --latest \
-            dist/ai-wrapped.skill docs/demo/claude-wrapped-demo.mp4 docs/demo/claude-wrapped-demo.html
+
+      - name: Publish the release with its files
+        run: |
+          TAG="${{ steps.tag.outputs.tag }}"
+          FILES="dist/ai-wrapped.skill docs/demo/claude-wrapped-demo.mp4 docs/demo/claude-wrapped-demo.html"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $FILES --clobber
+          else
+            gh release create "$TAG" $FILES --target "${GITHUB_SHA}" \
+              --title "Claude Wrapped ${{ steps.tag.outputs.version }}" --notes-file notes.md --latest
+          fi
+
       - uses: actions/upload-artifact@v4
         with:
           name: ai-wrapped.skill
