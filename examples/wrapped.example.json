@@ -31,7 +31,7 @@
      "sub": "229 prompts · 34 sesiones"
     },
     {
-     "label": "arcelor-portal",
+     "label": "client-portal",
      "sub": "216 prompts · 35 sesiones"
     }
    ]
@@ -223,7 +223,7 @@
    "kind": "stat",
    "label": "Sesión más larga",
    "value": "1.4h",
-   "caption": "arcelor-portal · 2026-01-03"
+   "caption": "client-portal · 2026-01-03"
   },
   {
    "kind": "archetype",
@@ -244,7 +244,7 @@
       "letra-grande",
       "training-track",
       "cycloai",
-      "arcelor-portal"
+      "client-portal"
      ]
     },
     {
